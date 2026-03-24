@@ -1,0 +1,1361 @@
+/* Google Fonts는 layout.tsx의 next/font/google로 대체 */
+
+/////////////////////////////////////////
+/* reset */
+////////////////////////////////////////
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    font-size: 62.5%;
+    -webkit-text-size-adjust: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 0.521vw;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #222;
+    background-color: #fff;
+    overflow-x: hidden;
+    word-break: keep-all;
+    word-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+    border: none;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+address {
+    font-style: normal;
+}
+
+fieldset {
+    border: none;
+}
+
+////////////////////////////////////////////////////
+/* Custom Styles */
+////////////////////////////////////////////////////
+
+// ─── 공통 믹스인 ────────────────────────────────
+
+// 수평 스크롤 배너 (env-manage, social 공통)
+@mixin scroll-banner($padding: max(1.042vw, calc(50% - 31.25vw))) {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 $padding;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+// 건물 이미지 띠 (energy, governance 공통)
+@mixin img-band($height: 23.963vw) {
+    width: clamp(40vw, 81.25vw, 90vw);
+    height: $height;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+// 이미지 띠 하단 본문 영역 (energy, governance 공통)
+@mixin section-body($gap: 5.729vw, $margin-top: 4.168vw) {
+    width: clamp(40vw, 81.25vw, 90vw);
+    display: flex;
+    gap: $gap;
+    align-items: flex-start;
+    margin-top: $margin-top;
+    margin-left: auto;
+}
+
+// ─── 공통 섹션 레이아웃 (.sec + .sec-header) ────
+// environment, env-manage, energy, social, governance 공통 사용
+.sec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 7.292vw;
+
+    .sec-header {
+        width: clamp(40vw, 81.25vw, 90vw);
+        display: flex;
+        flex-direction: column;
+        gap: 2.083vw;
+        margin-left: auto;
+
+        &__tit {
+            display: flex;
+            flex-direction: column;
+            gap: 4.167vw;
+        }
+
+        &__label {
+            font-family: "Lato", sans-serif;
+            font-size: 0.938vw;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #e8468a;
+            text-transform: uppercase;
+        }
+
+        &__heading {
+            font-family: "Lato", "Noto Sans KR", sans-serif;
+            font-size: 3.125vw;
+            font-weight: 700;
+            line-height: normal;
+            letter-spacing: -0.03em;
+            color: #000;
+            white-space: nowrap;
+        }
+
+        &__desc {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 1.042vw;
+            font-weight: 500;
+            line-height: 1.7;
+            letter-spacing: -0.03em;
+            color: #333;
+        }
+    }
+
+    // 이미지 띠 + 장식 도형 공통 래퍼 (energy, governance)
+    .sec-box {
+        position: relative;
+        width: fit-content;
+        margin-left: auto;
+    }
+
+    // 건물 이미지 띠 공통 (energy__visual, governance__visual)
+    .sec-visual {
+        @include img-band;
+        position: relative;
+        z-index: 1;
+    }
+
+    // 2×2 그리드 공통 (energy__stats, governance__grid)
+    .sec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4.167vw 6.198vw;
+    }
+}
+
+// ─── Hero ───────────────────────────────────────
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #fff;
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+
+        -webkit-mask-image: url("/images/hero-mask-image.svg");
+        mask-image: url("/images/hero-mask-image.svg");
+        -webkit-mask-mode: alpha;
+        mask-mode: alpha;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: 113.75% 113.15%;
+        mask-size: 113.75% 113.15%;
+        -webkit-mask-position: 75% 49.3%;
+        mask-position: 75% 49.3%;
+
+        img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__copy {
+        position: absolute;
+        top: 38.7%;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+    &__sub {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 3.125vw;
+        font-weight: 700;
+        line-height: 1.133;
+        letter-spacing: -0.02em;
+        // animation: fadeUp 0.6s 0.6s both;
+    }
+
+    &__title {
+        font-family: "Chakra Petch", sans-serif;
+        font-size: 6.25vw;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        margin-top: 1.615vw;
+        // animation: fadeUp 0.6s 1.2s both;
+    }
+}
+
+// ─── About (01_개요) ────────────────────────────
+.about {
+    background: #fff;
+
+    &__inner {
+        max-width: 62.5vw;
+        margin: 0 auto;
+        padding: 7.292vw 0 0;
+    }
+
+    &__tit {
+        text-align: center;
+        margin-bottom: 5.208vw;
+    }
+
+    &__heading {
+        font-family: "Lato", sans-serif;
+        font-size: 3.333vw;
+        font-weight: 700;
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+        color: #000;
+        margin-bottom: 2.083vw;
+    }
+
+    &__desc {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 1.042vw;
+        font-weight: 500;
+        line-height: 1.7;
+        letter-spacing: -0.03em;
+        color: #333;
+    }
+
+    // ESG Venn Diagram
+    // 피그마 원본 기준: 도형(shapes) 970.836×770.361px, 원(circles) 769×673px
+    &__diagram {
+        position: relative;
+        max-width: 40.052vw;
+        aspect-ratio: 970.836 / 770.361;
+        margin: 0 auto 5.208vw;
+    }
+
+    &__diagram-shapes {
+        position: absolute;
+        z-index: 1;
+    }
+
+    &__diagram-shapes.shape1 {
+        right: 5.025vw;
+        top: -1.6vw;
+        width: 7.8vw;
+    }
+    &__diagram-shapes.shape2 {
+        left: -7.356vw;
+        top: 13.983vw;
+        width: 11.3vw;
+    }
+    &__diagram-shapes.shape3 {
+        right: -1.563vw;
+        bottom: -2.604vw;
+        width: 8.8vw;
+    }
+
+    // 원(Venn 원)
+    &__diagram-circles {
+        width: 40.052vw;
+        height: 35.052vw;
+    }
+
+    &__diagram-env,
+    &__diagram-social,
+    &__diagram-gov,
+    &__diagram-esg {
+        position: absolute;
+        transform: translateX(-50%);
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    // Environment: center-x=54.8%, top=17.7%
+    &__diagram-env {
+        left: 50%;
+        top: 10.7%;
+    }
+
+    // Social: center-x=33.2%, bottom
+    &__diagram-social {
+        left: 2.604vw;
+        bottom: 5.938vw;
+        transform: unset;
+    }
+
+    // Governance: center-x=76.4%, bottom
+    &__diagram-gov {
+        right: 2.917vw;
+        bottom: 5.938vw;
+        transform: unset;
+    }
+
+    // ESG 중앙: center-x=54.9%, top=53.3%
+    &__diagram-esg {
+        left: 50%;
+        top: 53.3%;
+        font-family: "Chakra Petch", sans-serif;
+        font-size: 2.083vw;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: #fff;
+        text-transform: capitalize;
+    }
+
+    &__diagram-name {
+        font-family: "Chakra Petch", sans-serif;
+        font-size: 1.875vw;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: #000;
+        text-transform: capitalize;
+        margin-bottom: 0.365vw;
+    }
+
+    &__diagram-text {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 0.833vw;
+        font-weight: 500;
+        line-height: 1.7;
+        letter-spacing: -0.03em;
+        color: #333;
+    }
+
+    // 하단 4개 항목
+    &__items {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5.573vw;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.521vw;
+    }
+
+    &__item-icon {
+        width: 2.344vw;
+        height: 2.344vw;
+        object-fit: contain;
+        margin-bottom: 0.729vw;
+    }
+
+    &__item-name {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 1.25vw;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #000;
+    }
+
+    &__item-desc {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 0.833vw;
+        font-weight: 400;
+        line-height: 1.7;
+        letter-spacing: -0.03em;
+        color: #333;
+    }
+}
+
+// ─── ESG Video (02_ifcmall_esg영상) ─────────────
+.esg-video {
+    background: #fff;
+    padding-top: 7.292vw;
+
+    &__inner {
+        position: relative;
+        max-width: 62.5vw;
+        margin: 0 auto;
+    }
+
+    &__player {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1200 / 700;
+        background: #000;
+        overflow: hidden;
+
+        video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__animal {
+        position: absolute;
+        bottom: -0.63vw;
+        right: -9.64vw;
+        display: flex;
+        align-items: flex-end;
+        gap: 0.625vw;
+
+        p {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.938vw;
+            font-weight: 500;
+            line-height: 1.7;
+            letter-spacing: -0.03em;
+            color: #7e7e7e;
+        }
+    }
+}
+
+// ─── 팔색조 보미 비행 애니메이션 ──────────────────
+@keyframes bird-body {
+    0% {
+        transform: translate(0px, 0px) rotate(-2deg);
+    }
+    25% {
+        transform: translate(10px, -14px) rotate(1deg);
+    }
+    50% {
+        transform: translate(10px, 0px) rotate(-1deg);
+    }
+    75% {
+        transform: translate(14px, -8px) rotate(1deg);
+    }
+    100% {
+        transform: translate(14px, 0px) rotate(-2deg);
+    }
+}
+
+// ─── Environment (03_친환경 건축물) ──────────────
+.environment {
+    background: #fff;
+
+    &__content {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    // 핑크 장식 도형
+    &__decor {
+        position: absolute;
+        left: -1.8vw;
+        top: 2.3vw;
+        pointer-events: none;
+        z-index: 0;
+
+        img {
+            display: block;
+            width: 21.67vw;
+            // height: 12.398vw;
+        }
+    }
+
+    &__animal {
+        position: absolute;
+        left: 4.9vw;
+        top: 0.2vw;
+        display: flex;
+        align-items: flex-end;
+        width: 11.771vw;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 0;
+
+        svg {
+            width: 100%;
+            height: auto;
+            transform-origin: center bottom;
+
+            @media (prefers-reduced-motion: no-preference) {
+                animation: bird-body 2s ease-in-out infinite alternate;
+            }
+        }
+
+        p {
+            margin-left: -0.984vw;
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.938vw;
+            font-weight: 500;
+            line-height: 1.7;
+            letter-spacing: -0.03em;
+            color: #f3b0cc;
+            white-space: nowrap;
+        }
+    }
+
+    // 아이템 목록
+    &__items {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        margin-top: 7.914vw;
+        gap: 2.083vw;
+        z-index: 1;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 6.25vw;
+
+        // 이미지 영역
+        &-img {
+            position: relative;
+            width: 56vw;
+            height: 21.1vw;
+            overflow: hidden;
+
+            img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        // 텍스트 영역
+        &-txt {
+            display: flex;
+            flex-direction: column;
+            width: 20.833vw;
+            gap: 1.042vw;
+        }
+
+        &-heading {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 1.458vw;
+            font-weight: 700;
+            line-height: 1.44;
+            letter-spacing: -0.03em;
+            color: #000;
+        }
+
+        &-desc {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.938vw;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: -0.03em;
+            color: #333;
+        }
+    }
+}
+
+// ─── Env Manage (04_친환경 건물 관리) ────────────
+// from: -50% (clones 세트 폭만큼 왼쪽 시작) → to: 0 (제자리) = 좌→우 이동
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.env-manage {
+    background: #fff;
+
+    &__banner {
+        width: 81.15vw;
+        overflow: hidden;
+        margin-top: 5.231vw;
+        margin-left: 17.95vw;
+    }
+
+    &__track {
+        display: flex;
+        width: max-content;
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: marquee-scroll 10s linear infinite;
+        }
+
+        &.is-paused {
+            animation-play-state: paused;
+        }
+    }
+
+    &__card {
+        flex-shrink: 0;
+        width: 15.313vw;
+        margin-right: 2.083vw;
+
+        // 이미지: 15.313vw × 25.938vw (피그마 원본)
+        &-img {
+            width: 15.313vw;
+            height: 25.938vw;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &-txt {
+            margin-top: 1.042vw;
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 1.25vw;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: -0.03em;
+            color: #000;
+        }
+    }
+}
+
+// ─── Energy (05_에너지 효율화 성과) ──────────────
+.energy {
+    background: #fff;
+    padding-bottom: 7.292vw;
+
+    &__content {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    // 파란 장식 도형
+    &__decor {
+        position: absolute;
+        right: -3vw;
+        top: -12.6vw;
+        pointer-events: none;
+        z-index: 0;
+
+        img {
+            display: block;
+            width: 21.61vw;
+            height: 25.306vw;
+            transform: scaleY(-1) rotate(-11.72deg);
+            transform-origin: center;
+        }
+    }
+
+    &__animal {
+        position: absolute;
+        left: -3.5vw;
+        top: 5.5vw;
+        display: flex;
+        align-items: center;
+        gap: 0.729vw;
+        width: 26.563vw;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 0;
+
+        svg {
+            width: 100%;
+            height: auto;
+            transform-origin: center bottom;
+
+            @media (prefers-reduced-motion: no-preference) {
+                animation: bird-body 2s ease-in-out infinite alternate;
+            }
+        }
+
+        p {
+            margin-top: 1.4vw;
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.938vw;
+            font-weight: 500;
+            line-height: 1.6;
+            letter-spacing: -0.03em;
+            color: #7e7e7e;
+            white-space: nowrap;
+        }
+    }
+
+    // sec-visual에 없는 고유값만 오버라이드
+    &__visual {
+        margin-top: 8.4vw;
+    }
+
+    // 본문(텍스트+통계)
+    &__body {
+        @include section-body(5.729vw);
+        z-index: 1;
+    }
+
+    &__desc {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 1.354vw;
+        font-weight: 500;
+        line-height: 1.76;
+        letter-spacing: -0.03em;
+        color: #000;
+    }
+
+    // 개별 통계 항목: 아이콘 → 라벨 → 숫자 → 구분선 → 설명
+    &__stat {
+        display: flex;
+        flex-direction: column;
+        width: 11.042vw;
+
+        &-icon {
+            width: fit-content;
+            height: 2.813vw;
+            object-fit: contain;
+            margin-bottom: 1.25vw;
+        }
+
+        &-label {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.938vw;
+            font-weight: 700;
+            line-height: 1.8;
+            letter-spacing: -0.03em;
+            color: #000;
+            margin-bottom: 0.313vw;
+        }
+
+        &-value {
+            display: flex;
+            align-items: baseline;
+            gap: 0.313vw;
+            margin-bottom: 1.042vw;
+        }
+
+        &-number {
+            font-family: "Chakra Petch", sans-serif;
+            font-size: 3.333vw;
+            font-weight: 700;
+            line-height: 1;
+            color: #000;
+        }
+
+        &-unit {
+            font-family: "Lato", "Noto Sans KR", sans-serif;
+            font-size: 1.042vw;
+            font-weight: 700;
+            line-height: 1.979vw;
+            color: #000;
+        }
+
+        &-divider {
+            width: 100%;
+            height: 0.052vw;
+            background-color: #7e7e7e;
+            margin: 0 0 1.042vw;
+        }
+
+        &-desc {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.833vw;
+            font-weight: 500;
+            line-height: 1.7;
+            letter-spacing: -0.03em;
+            color: #333;
+        }
+    }
+}
+
+// ─── page-panels (social sticky 래퍼) ───────────────────────────
+// .page-panels-outer 높이는 JS에서 동적 설정 (panelZoneLen + bannerDist + 100vh)
+
+.page-panels {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    > .sec {
+        height: 100%;
+    }
+}
+
+// ─── Social (06_Social) ──────────────────────────
+// 피그마: bg=#e8468a
+.social {
+    height: 100%;
+    padding: 0;
+
+    .sec-header {
+        &__label {
+            color: #fff;
+        }
+
+        &__heading {
+            color: #fff;
+        }
+    }
+
+    // ── 패널 뷰포트 (overflow 클리핑) ─────────────────
+    &__panels {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    // ── 패널 트랙 (Swiper swiper-wrapper) ──────────────
+    &__track {
+        height: 100%;
+    }
+
+    // ── 개별 패널 ──────────────────────────────────────
+    &__panel {
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        height: 100%;
+
+        // Panel 1: Growing Together — 흰 배경
+        &:first-child {
+            background: #fff;
+        }
+
+        // Panel 3: 사회공헌 활동 — 핑크 배경
+        &:nth-child(3) {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            background: #e8468a;
+            gap: 4.948vw;
+        }
+    }
+
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        padding: 7.292vw 18.75vw;
+        gap: 5.208vw;
+
+        &-main {
+            display: flex;
+            align-items: center;
+            gap: 3.125vw; // 60px
+        }
+
+        &-txt {
+            flex: 0 0 30.521vw; // 586px
+            display: flex;
+            flex-direction: column;
+        }
+
+        &-label {
+            font-family: "Lato", sans-serif;
+            font-weight: 700;
+            font-size: 0.938vw; // 18px
+            color: #e8468a;
+            text-transform: uppercase;
+            margin-bottom: 4.167vw; // 80px
+        }
+
+        &-heading {
+            font-family: "Chakra Petch", sans-serif;
+            font-weight: 700;
+            font-size: 7.38vw; // 141.7px
+            line-height: 1;
+            color: #1a1a1a;
+            text-transform: capitalize;
+
+            span {
+                font-family: "Chakra Petch", sans-serif;
+            }
+
+            span:last-child {
+                letter-spacing: -0.02em;
+            }
+        }
+
+        &-sub {
+            margin-top: 2.083vw;
+            font-family: "Noto Sans KR", sans-serif;
+            font-weight: 500;
+            font-size: 1.25vw; // 24px
+            letter-spacing: -0.03em;
+            color: #000;
+        }
+
+        // 마스코트 모자이크 컨테이너
+        &-visual {
+            position: relative;
+            flex-shrink: 0;
+            width: 31.25vw; // 600px
+            height: 25.469vw; // 489px
+            margin-right: -3.2vw;
+        }
+
+        // 공통: 절대 배치 카드
+        &-card {
+            position: absolute;
+
+            // 보미(팔색조): 분홍 마름모 — top-left
+            &--bird {
+                width: 15.9vw; // 305px
+                height: 9.32vw; // 179px
+                left: 0;
+                top: 0;
+            }
+
+            // 르미(돌고래): 파랑 — top-right
+            &--dolphin {
+                width: 17.55vw; // 337px
+                height: 9.76vw; // 187px
+                left: 13.7vw;
+                top: 5.38vw;
+            }
+
+            // 터미(여우): 노랑 — center-left (large)
+            &--fox {
+                width: 20vw; // 384px
+                height: 20vw; // 384px
+                left: -0.97vw;
+                top: 7.1vw;
+            }
+
+            // 고미(북극곰): 흰색 — bottom-right
+            &--bear {
+                width: 15.68vw; // 301px
+                height: 12.4vw; // 238px
+                left: 15.1vw;
+                top: 13.62vw;
+            }
+        }
+
+        &-footnote {
+            text-align: right;
+            font-family: "Noto Sans KR", sans-serif;
+            font-weight: 500;
+            font-size: 0.938vw; // 18px
+            letter-spacing: -0.03em;
+            color: #7e7e7e;
+        }
+    }
+
+    // ── Panel 2: 멸종위기 동물 ──────────────────────────
+    &__panel:nth-child(2) {
+        align-items: flex-start;
+    }
+
+    &__chars {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+
+        &-tit {
+            display: flex;
+            flex-direction: column;
+            padding: 7.292vw 18.75vw 0; // 140px 360px 40px
+        }
+
+        &-label {
+            font-family: "Lato", sans-serif;
+            font-weight: 700;
+            font-size: 0.938vw; // 18px
+            color: #e8468a;
+            text-transform: uppercase;
+            margin-bottom: 4.167vw; // 80px
+        }
+
+        &-heading {
+            font-weight: 700;
+            font-size: 3.125vw; // 60px
+            letter-spacing: -0.09375vw; // -1.8px
+            line-height: 1.2;
+            color: #000;
+            margin-bottom: 2.083vw; // 40px
+        }
+
+        &-desc {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 1.042vw; // 20px
+            line-height: 1.7;
+            letter-spacing: -0.03125vw; // -0.6px
+            color: #000;
+            margin-bottom: 0.625vw; // 80px
+        }
+
+        &-cta {
+            display: flex;
+            align-items: center;
+            gap: 0.521vw;
+            font-family: "Lato", sans-serif;
+            font-weight: 700;
+            font-size: 1.146vw; // 22px
+            line-height: 1.25vw; // 24px
+            text-transform: uppercase;
+            color: #000;
+
+            span {
+                font-family: "Lato", sans-serif;
+            }
+
+            img {
+                width: 0.885vw; // 17px
+                transform: scaleX(-1); // 화살표 → 방향
+            }
+        }
+
+        // 캐릭터 스테이지 (전체 너비, 분홍 언덕)
+        &-stage {
+            position: relative;
+            width: 100%;
+            // height: 27.604vw; // 530px
+            padding-bottom: 7.292vw;
+            // overflow: hidden;
+
+            &::before {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 14.948vw; // 287px
+                object-fit: fill;
+                background: url("/images/social-bg.svg") no-repeat center;
+            }
+            &::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                transform: translateY(99%);
+                width: 100vw;
+                height: 51vh;
+                background-color: #e8468a;
+            }
+        }
+
+        // 동물 캐릭터 (하단 기준 정렬)
+        &-animals {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            // margin-top: 1.775vw;
+            z-index: 1;
+        }
+
+        &-animal {
+            flex-shrink: 0;
+            margin-right: -21px;
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            &--bird {
+                width: 4.37vw; // 83.9px
+                height: 2.833vw; // 54.4px
+            }
+
+            &--whale {
+                width: 30.833vw; // 592px
+                height: 12.344vw; // 237px
+            }
+
+            &--fox {
+                width: 7.839vw; // 150.5px
+                height: 12.026vw; // 230.9px
+            }
+
+            &--bear {
+                width: 26.661vw; // 511.9px
+                height: 16.313vw; // 313.2px
+
+                img {
+                    transform: scaleX(-1);
+                } // 좌우 반전
+            }
+        }
+
+        // 캐릭터 소개 텍스트 (CSS 그리드로 겹침 배치 — 피그마와 동일)
+        &-names {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 2.813vw;
+            margin-top: 1.042vw;
+            z-index: 1;
+
+            p {
+                grid-column: 1;
+                grid-row: 1;
+                font-family: "Noto Sans KR", sans-serif;
+                font-weight: 500;
+                font-size: 0.938vw; // 18px
+                line-height: 1.7;
+                letter-spacing: -0.0281vw; // -0.54px
+                white-space: nowrap;
+                color: #000;
+            }
+        }
+
+        &-name {
+            &--bomi {
+                color: #fff;
+            }
+            &--romi {
+                color: #4dd0ff;
+            }
+            &--tomi {
+                color: #ffb348;
+            }
+            &--gomi {
+                color: #88de72;
+            }
+        }
+    }
+
+    // ── Panel 3: 사회공헌 배너 ──────────────────────────
+    .sec-header {
+        width: 100%;
+        padding: 7.292vw 18.75vw 0;
+        margin: -3.5vw 0 0;
+    }
+
+    &__banner {
+        width: 100%;
+        overflow: hidden;
+        padding: 0 18.75vw;
+
+        .social__track {
+            display: flex;
+            width: max-content; // offsetWidth = 카드 전체 너비 → getBannerDist 정확히 계산
+            gap: 40px;
+            will-change: transform;
+        }
+    }
+
+    &__card {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        width: 20.833vw; // 400px
+
+        &-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &-txt {
+            margin-top: 0.729vw;
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 1.042vw;
+            font-weight: 500;
+            line-height: 1.8;
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+    }
+}
+
+// ─── Governance (07_Governance) ──────────────────
+.governance {
+    background: #fff;
+    padding-bottom: 7.292vw;
+
+    // 장식 도형 클리핑을 위한 relative 컨테이너
+    &__con {
+        position: relative;
+        width: 100%;
+        margin-top: 5.208vw;
+        overflow: hidden;
+    }
+
+    // 초록 장식 도형
+    &__decor {
+        position: absolute;
+        left: -4.1vw;
+        bottom: -2.819vw;
+        pointer-events: none;
+        z-index: 0;
+
+        img {
+            width: 27.8vw;
+            height: 12.544vw;
+            display: block;
+        }
+    }
+
+    &__animal {
+        position: absolute;
+        left: -3.7vw;
+        top: 19.4vw;
+        display: flex;
+        align-items: flex-end;
+        width: 15.937vw;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 2;
+
+        svg {
+            width: 100%;
+            height: auto;
+            transform-origin: center bottom;
+
+            @media (prefers-reduced-motion: no-preference) {
+                animation: bird-body 2s ease-in-out infinite alternate;
+            }
+        }
+
+        p {
+            margin-left: -3.384vw;
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.938vw;
+            font-weight: 500;
+            line-height: 1.6;
+            letter-spacing: -0.03em;
+            color: #7e7e7e;
+            white-space: nowrap;
+        }
+    }
+
+    // 본문(텍스트+아이콘): 이미지 하단
+    &__body {
+        @include section-body(8.854vw, 7.088vw);
+    }
+
+    &__desc {
+        width: 22.188vw;
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 1.354vw;
+        font-weight: 500;
+        line-height: 1.76;
+        letter-spacing: -0.03em;
+        color: #000;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.417vw;
+
+        &-icon {
+            width: 2.083vw;
+            height: 2.083vw;
+            object-fit: contain;
+            margin-bottom: 0.208vw;
+        }
+
+        &-title {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 1.25vw;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: -0.02em;
+            color: #111;
+        }
+
+        &-desc {
+            font-family: "Noto Sans KR", sans-serif;
+            font-size: 0.833vw;
+            font-weight: 400;
+            line-height: 1.7;
+            letter-spacing: -0.01em;
+            color: #555;
+        }
+    }
+}
